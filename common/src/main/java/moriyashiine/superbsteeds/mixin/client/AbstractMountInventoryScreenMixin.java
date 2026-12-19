@@ -6,9 +6,9 @@ import moriyashiine.superbsteeds.common.component.entity.LlamaTrainingComponent;
 import moriyashiine.superbsteeds.common.init.SuperbSteedsEntityComponents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractMountInventoryScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
@@ -41,15 +41,15 @@ public abstract class AbstractMountInventoryScreenMixin<T extends AbstractMountI
 	}
 
 	@Inject(method = "extractBackground", at = @At("TAIL"))
-	private void superbsteeds$showAttributes(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	private void superbsteeds$showAttributes(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		HorseAttributesComponent horseAttributes = SuperbSteedsEntityComponents.HORSE_ATTRIBUTES.getNullable(mount);
 		if (horseAttributes != null) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, ATTRIBUTES_TEXTURE, (width - imageWidth) / 2 - 28, (height - imageHeight) / 2, 0, 0, imageWidth, imageHeight, 256, 256);
+			graphics.blit(GuiPipeline.TEXTURED, ATTRIBUTES_TEXTURE, (width - imageWidth) / 2 - 28, (height - imageHeight) / 2, 0, 0, imageWidth, imageHeight, 256, 256);
 			drawHorseAttributes(graphics, horseAttributes);
 		} else {
 			LlamaTrainingComponent llamaTraining = SuperbSteedsEntityComponents.LLAMA_TRAINING.getNullable(mount);
 			if (llamaTraining != null) {
-				graphics.blit(RenderPipelines.GUI_TEXTURED, ATTRIBUTES_TEXTURE, (width - imageWidth) / 2 - 16, (height - imageHeight) / 2, 0, 0, imageWidth, imageHeight, 256, 256);
+				graphics.blit(GuiPipeline.TEXTURED, ATTRIBUTES_TEXTURE, (width - imageWidth) / 2 - 16, (height - imageHeight) / 2, 0, 0, imageWidth, imageHeight, 256, 256);
 				drawLlamaAttributes(graphics, llamaTraining);
 			}
 		}
@@ -57,11 +57,11 @@ public abstract class AbstractMountInventoryScreenMixin<T extends AbstractMountI
 
 	@Unique
 	private void drawHorseAttributes(GuiGraphicsExtractor graphics, HorseAttributesComponent horseAttributesComponent) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, SPEED_ICON, graphics.guiWidth() / 2 - 111, graphics.guiHeight() / 2 - 21, 0, 0, 9, 9, 9, 9);
+		graphics.blit(GuiPipeline.TEXTURED, SPEED_ICON, graphics.guiWidth() / 2 - 111, graphics.guiHeight() / 2 - 21, 0, 0, 9, 9, 9, 9);
 		for (int i = 0; i < 5; i++) {
 			graphics.text(Minecraft.getInstance().font, i < horseAttributesComponent.getSpeed() ? "★" : "☆", graphics.guiWidth() / 2 - 110, graphics.guiHeight() / 2 - 33 - (i * 9), 0xFF404040, false);
 		}
-		graphics.blit(RenderPipelines.GUI_TEXTURED, JUMP_ICON, graphics.guiWidth() / 2 - 99, graphics.guiHeight() / 2 - 21, 0, 0, 9, 9, 9, 9);
+		graphics.blit(GuiPipeline.TEXTURED, JUMP_ICON, graphics.guiWidth() / 2 - 99, graphics.guiHeight() / 2 - 21, 0, 0, 9, 9, 9, 9);
 		for (int i = 0; i < 5; i++) {
 			graphics.text(Minecraft.getInstance().font, i < horseAttributesComponent.getJump() ? "★" : "☆", graphics.guiWidth() / 2 - 98, graphics.guiHeight() / 2 - 33 - (i * 9), 0xFF404040, false);
 		}
@@ -69,7 +69,7 @@ public abstract class AbstractMountInventoryScreenMixin<T extends AbstractMountI
 
 	@Unique
 	private void drawLlamaAttributes(GuiGraphicsExtractor graphics, LlamaTrainingComponent llamaTrainingComponent) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, JUMP_ICON, graphics.guiWidth() / 2 - 99, graphics.guiHeight() / 2 - 21, 0, 0, 9, 9, 9, 9);
+		graphics.blit(GuiPipeline.TEXTURED, JUMP_ICON, graphics.guiWidth() / 2 - 99, graphics.guiHeight() / 2 - 21, 0, 0, 9, 9, 9, 9);
 		for (int i = 0; i < 5; i++) {
 			graphics.text(Minecraft.getInstance().font, i < llamaTrainingComponent.getStrength() ? "★" : "☆", graphics.guiWidth() / 2 - 98, graphics.guiHeight() / 2 - 33 - (i * 9), 0xFF404040, false);
 		}
